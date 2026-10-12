@@ -19,8 +19,8 @@
 | `--rpc-certificate=<FILE>` | RPC 服务端证书：PKCS12（.p12/.pfx）或 PEM。**不给 `--rpc-private-key` 时按 PKCS12 解析（导入密码必须为空）**；给了私钥则两者都按 PEM 加载 | — |
 | `--rpc-private-key=<FILE>` | RPC 服务端私钥（已解密的 PEM）。给了它，`--rpc-certificate` 就按 PEM 加载 | — |
 | `--rpc-save-upload-metadata [true\|false]` | 把通过 RPC 上传的种子/元数据存到 `--dir`（文件名是元数据的 SHA-1） | false |
-| `--rpc-user=<USER>` | JSON-RPC/XML-RPC 用户名（官方标注将在未来版本弃用，改用 `--rpc-secret`） | — |
-| `--rpc-passwd=<PASSWD>` | RPC 密码（同上，将被弃用） | — |
+| `--rpc-user=<USER>` | JSON-RPC/XML-RPC 用户名；**已标注将来弃用，启动时会打警告**，改用 `--rpc-secret` | — |
+| `--rpc-passwd=<PASSWD>` | RPC 密码；同上（这两个构成 HTTP Basic 认证，正被 token 机制取代） | — |
 | `--pause [true\|false]` | 通过 RPC 添加的任务默认为暂停状态（仅在 `--enable-rpc=true` 时有效） | false |
 | `--pause-metadata [true\|false]` | 因下载元数据而产生的后续任务默认暂停（如先下 `.torrent` 再下内容） | false |
 

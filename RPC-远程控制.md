@@ -48,6 +48,8 @@ aria2.addUri("token:$$secret$$", ["http://example.org/file"])
 
 口令校验被刻意设计成**至少耗掉一定时间**以抵御暴力破解，因此批量调用（Batch 或 `system.multicall`）比逐条调用划算得多。
 
+如果你现在用的是 `--rpc-user` / `--rpc-passwd`（HTTP Basic 认证），那两个选项已被标注将来移除，启动时会打弃用警告 —— 迁移方法见[常见问题](常见问题)里的「启动时提示 `--rpc-user option will be deprecated`」一节。
+
 ## 术语
 
 **GID**：每个下载的唯一标识，aria2 内部是 64 位值，RPC 里表示为 **16 位十六进制字符串**（如 `2089b05ecca3d829`）。可以用 `--gid` 手工指定。按 GID 查询时**可以只给前缀**，只要该前缀在当前任务里唯一。
