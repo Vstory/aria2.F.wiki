@@ -1,51 +1,46 @@
-# aria2.F
+# aria2.F 使用文档
 
-aria2 的复刻（fork）：源码跟随上游 [aria2/aria2](https://github.com/aria2/aria2) 的 master，构建与发布流程自建，产出的资产与官方 release 同形态。
+aria2 是轻量级的多协议、多来源命令行下载工具，支持 HTTP(S)、FTP、SFTP、BitTorrent 与 Metalink。它可以从多个来源、多个协议同时拉同一个文件，把带宽用满。
 
-上游的正式版是维护者本机跑 `makerelease` 手工发布的（CI 里没有发布步骤），本项目把这套流程搬进了 GitHub Actions，可以按需随时出一版。
+本站是它的**中文使用文档**：内容整理自官方手册（aria2c(1)）、项目 README 与官方技术笔记，并补上本 fork 的安装说明。本站没写到的细节，以官方原文为准 —— [官方手册（英文）](https://aria2.github.io/manual/en/html/)。
 
-## 一眼看懂
+> 文档对应 aria2 1.37.0（跟随上游 master 构建）。
 
-- **源码**：跟随上游 master，除少数新增文件外逐字一致（清单见[与上游的关系与版权](与上游的关系与版权)）
-- **产物**：三个源码包 + Windows 32/64 位 + Android aarch64，与官方 release 相同的六个资产
-- **唯一的源码改动**：`aria2c -v` 输出里多一行 fork 版权声明
-- **发布方式**：手动触发，每次一版一页，不滚动、不清理历史页
+## 从哪里开始
 
-## 下载
+| 你想做的事 | 看哪页 |
+|---|---|
+| 把它装上 | [下载与安装](下载与安装) |
+| 先跑通第一个下载 | [快速上手](快速上手) |
+| 查某个选项是什么意思 | [命令行选项 · 基础与传输](命令行选项-基础与传输)、[命令行选项 · BitTorrent 与 Metalink](命令行选项-BitTorrent-与-Metalink)、[命令行选项 · RPC 与高级](命令行选项-RPC-与高级) |
+| 跑不起来、报错 | [常见问题](常见问题) |
+| 搞清版本号、许可、与上游的关系 | [关于本项目](关于本项目) |
 
-到 [Releases](https://github.com/Vstory/aria2.F/releases) 拿最新一版：
+## 一屏速查
 
-| 平台 | 资产 | 里面是什么 |
-|---|---|---|
-| Android (arm64) | `aria2-<版本>-aarch64-linux-android-build1.zip` | `aria2c` |
-| Windows 64 位 | `aria2-<版本>-win-64bit-build1.zip` | `aria2c.exe` |
-| Windows 32 位 | `aria2-<版本>-win-32bit-build1.zip` | `aria2c.exe` |
-| 自行编译 | `aria2-<版本>.tar.gz` / `.tar.bz2` / `.tar.xz` | 完整源码 |
+| 场景 | 命令 |
+|---|---|
+| 下载一个文件 | `aria2c https://example.org/file.iso` |
+| 多连接加速 | `aria2c -x16 -s16 https://example.org/file.iso` |
+| 断点续传 | `aria2c -c https://example.org/file.iso` |
+| 指定目录与文件名 | `aria2c -d /data -o movie.mp4 "https://example.org/v?id=7"` |
+| 批量下载（列表文件） | `aria2c -i urls.txt` |
+| 下载 Magnet | `aria2c "magnet:?xt=urn:btih:..."` |
+| 限制下载速度 | `aria2c --max-overall-download-limit=1M "https://example.org/file.iso"` |
+| 后台常驻并开 RPC | `aria2c --enable-rpc --rpc-listen-all --rpc-secret=你的口令` |
+| 需要认证的地址 | `aria2c --http-user=user --http-passwd=pass "https://example.org/file.iso"` |
+| 只探测文件是否可下 | `aria2c --dry-run "https://example.org/file.iso"` |
+| 两个来源同时下一份文件 | `aria2c "https://a.example.org/f.iso" "ftp://b.example.org/f.iso"` |
 
-三个源码包内容完全相同，只是压缩算法不同（`.tar.xz` 最小、`.tar.gz` 最通用）。安装步骤见[下载与安装](下载与安装)。
+## 这个版本是什么
 
-## 版本号怎么读
+- **跟随上游**：本 fork 的源码与上游 `aria2/aria2` 的 master 逐字一致，只多了构建与发布用的 CI 文件
+- **产物**：三个源码包 + Windows 32/64 位 + Android 四个架构（aarch64、armv7a、i686、x86_64）
+- **唯一的源码改动**：`aria2c -v` 输出里多一行本 fork 的版权声明
+- **发布方式**：手动触发构建，一版一页，标为预发布（因为它跟随 master 且带自建改动，不冒充官方发布）
 
-```
-v1.37.0-r20261011.a1d5293
-└┬┘ └─┬─┘ └──┬───┘ └──┬──┘
- │    │      │        └── 本次构建所用 commit 的前 7 位
- │    │      └─────────── 构建日期（UTC）
- │    └────────────────── 上游基线版本
- └─────────────────────── v 前缀，惯例写法
-```
-
-同一个串同时用于 tag 名、release 页标题、包名、压缩包内目录名和 `aria2c -v` 打印的版本号。规则细节见[版本与发行规则](版本与发行规则)。
-
-## 页面
-
-- [下载与安装](下载与安装) —— 各平台怎么装、怎么验证
-- [版本与发行规则](版本与发行规则) —— 版本串、tag、发布页的约定
-- [构建与发布机制](构建与发布机制) —— CI 怎么跑，各脚本各管什么
-- [常见问题](常见问题) —— 跑不起来、证书报错、为什么没有某平台产物
-- [与上游的关系与版权](与上游的关系与版权) —— 差异清单、许可证与版权声明
-- [维护者笔记](维护者笔记) —— 同步上游、补丁维护、发布纪律
+细节见[关于本项目](关于本项目)。
 
 ## 许可
 
-GPLv2 或更新版本，与上游一致。详见[与上游的关系与版权](与上游的关系与版权)。
+GNU 通用公共许可证第 2 版或更新版本（GPLv2 or later），与上游一致。
