@@ -22,7 +22,7 @@ aria2c --enable-rpc --rpc-listen-port=6800 --rpc-secret=你的口令
 |---|---|
 | 只让本机连（默认） | 什么都不加，默认只监听回环地址 |
 | 让同网段的其他设备连 | `--rpc-listen-all=true` |
-| 加密（https / wss） | `--rpc-secure=true --rpc-certificate=<证书> --rpc-private-key=<私钥>` |
+| 加密（https / wss） | `--rpc-secure=true --rpc-certificate=<证书>`，再按证书形态决定要不要加 `--rpc-private-key`：PKCS12（`.p12`，**导入密码必须为空**）不给私钥，PEM 必须同时给 `--rpc-private-key` |
 | 允许浏览器跨域调用 | `--rpc-allow-origin-all=true` |
 | 大请求（例如上传大种子） | `--rpc-max-request-size=<SIZE>`，默认 2M |
 | 常驻后台 | 加 `--daemon`，配合 `-l` 写日志 |
